@@ -2,11 +2,11 @@
 
 **Growth, customer retention and operational performance** · SQL · Python · DuckDB · Tableau
 
-[Tableau Story & dashboards](https://fionamaruijie.github.io/olist.html) · [Executive brief](reports/Executive-Brief.md) · [Analysis and methods](reports/Analysis.md) · [Order model](scripts/orders.sql) · [Independent checks](scripts/commerce_verify.py)
+[Explore the four dashboards on Tableau Public](https://public.tableau.com/app/profile/ruijie.ma6873/viz/OlistMarketplaceAnalytics_17983373531060/Story) · [Executive brief](reports/Executive-Brief.md) · [Analysis and methods](reports/Analysis.md) · [Order model](scripts/orders.sql) · [Independent checks](scripts/commerce_verify.py)
 
 ## What drove Olist’s growth?
 
-Delivered merchandise value grew **181.6%** between the first halves of 2017 and 2018. Order volume nearly tripled while average order value fell. Purchases on each buyer’s first observed shopping day accounted for **96.6% of the increase**. Comparable 90-day cohorts show little evidence that buyers became more likely to return.
+I reconciled 99,441 orders across nine source tables to separate sales growth from repeat buying. Delivered gross merchandise value (GMV) grew **181.6%** between the first halves of 2017 and 2018. Order volume nearly tripled while average order value fell. Purchases on each buyer’s first observed shopping day accounted for **96.6% of the increase**. Among first-quarter buyers, 90-day repeat purchasing rose from 1.09% to 1.17%. The 95% interval for the change spans −0.25 to +0.41 percentage points, so the data cannot establish an improvement.
 
 | Delivered orders by purchase date | H1 2017 | H1 2018 | Change |
 |---|---:|---:|---:|
@@ -17,10 +17,20 @@ Delivered merchandise value grew **181.6%** between the first halves of 2017 and
 
 **Decision.** Track 90-day repeat purchasing separately from sales growth. Check order completeness alongside delivery speed before assigning responsibility for a poor experience.
 
+## [Explore the Tableau Story](https://public.tableau.com/app/profile/ruijie.ma6873/viz/OlistMarketplaceAnalytics_17983373531060/Story)
+
+| Dashboard | Question |
+|---|---|
+| 01 Overview | How much did the raw join overstate payments, and which KPIs change after reconciliation? |
+| 02 Growth & Customers | How much growth came from volume, basket size and first purchases? |
+| 03 Delivery & Fulfillment | Where do delays appear before carrier handoff or during transit? |
+| 04 Diagnostics | Why did some orders receive low ratings despite an on-time delivery record? |
+
 ## How I checked the numbers
 
-- **Reconciliation.** Joining item and payment rows directly repeats payments. Aggregating each side to one row per order brings the total from R$20.31M to R$16.01M across the full file. The R$4.30M difference is a counting error.
+- **Reconciliation.** Joining item and payment rows directly repeats payments. Aggregating each side to one row per order brings the total from R$20.31M to R$16.01M across the full file. The R$4.30M difference is a counting error of 26.86%.
 - **Customer identity.** I used customer_unique_id to connect orders across shopping days. Buyer history starts at the dataset boundary.
+- **Delivery stages.** Of 6,495 late deliveries reviewed, 2,830 showed only a slow transit signal, 987 showed only a late handoff and 579 showed both. These signals guide follow-up without establishing fault.
 - **Fulfillment.** Among 586 on-time multi-seller orders with low ratings, 380 reviews described incomplete receipt. Package-level tracking would be needed to confirm the outcome. This exploratory review is separate from the commercial pipeline.
 
 ## Reproduce the commercial analysis
