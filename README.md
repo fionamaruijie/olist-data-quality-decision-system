@@ -2,7 +2,7 @@
 
 **Growth, customer retention and operational performance** · SQL · Python · DuckDB · Tableau
 
-[Executive brief](reports/Executive-Brief.md) · [Analysis and methods](reports/Analysis.md) · [Order model](scripts/orders.sql) · [Independent checks](scripts/commerce_verify.py)
+[Tableau Story & dashboards](https://fionamaruijie.github.io/olist.html) · [Executive brief](reports/Executive-Brief.md) · [Analysis and methods](reports/Analysis.md) · [Order model](scripts/orders.sql) · [Independent checks](scripts/commerce_verify.py)
 
 ## What drove Olist’s growth?
 
